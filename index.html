@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أيام الدراسة</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', sans-serif;
+      background: linear-gradient(to bottom right, #00b4d8, #ff69b4);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+    .part-buttons button {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      margin: 10px;
+      padding: 15px 25px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: background 0.3s;
+    }
+    .part-buttons button:hover {
+      background-color: rgba(255, 255, 255, 0.4);
+    }
+    .episodes {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .episodes a {
+      background-color: white;
+      color: #333;
+      padding: 10px 15px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .episodes a:hover {
+      background-color: #ddd;
+    }
+    .footer {
+      margin-top: 50px;
+      font-size: 1rem;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>مسلسل أيام الدراسة</h1>
+  <div class="part-buttons">
+    <button onclick="showPart(1)">الجزء الأول</button>
+    <button onclick="showPart(2)">الجزء الثاني</button>
+    <button onclick="showPart(3)">الجزء الثالث</button>
+  </div>
+  <div id="episodes" class="episodes"></div>
+
+  <div class="footer">
+    <p>خليل درويش | Khalil Darwish</p>
+  </div>
+
+  <script>
+    const episodes = {
+      1: [
+        "https://youtu.be/BHqUfQZ3loA",
+        "https://youtu.be/-WVzihU3L8A",
+        "https://youtu.be/5WZWWS_DSOY",
+        "https://youtu.be/UGyLYQvGMds",
+        "https://youtu.be/-5yrHlBYKXQ",
+        "https://youtu.be/QaSnEQoONfU",
+        "https://youtu.be/CqGo4RRpYVw",
+        "https://youtu.be/L6ZyZKUy--g",
+        "https://youtu.be/Z77wzpt0RP8",
+        "https://youtu.be/TVsugN3D24I",
+        "https://youtu.be/x2XZ0QhnPqI",
+        "https://youtu.be/qTYP-seAnOY",
+        "https://youtu.be/b3DtyYUGhyc",
+        "https://youtu.be/E-hR1J6KxcM",
+        "https://youtu.be/3J-wYQjxesI",
+        "https://youtu.be/2lFeGcsa3aQ",
+        "https://youtu.be/-QURMEingmc",
+        "https://youtu.be/bTP5qXvbUTM",
+        "https://youtu.be/nByVWkvyW8U",
+        "https://youtu.be/YLhEdG9lQj4",
+        "https://youtu.be/fCReYxBJOsI",
+        "https://youtu.be/TPck97YB_Ds",
+        "https://youtu.be/lLz-BhD1ug0",
+        "https://youtu.be/QezithfAo-c",
+        "https://youtu.be/wI_fRHkRUs0",
+        "https://youtu.be/ctaxsjLAHN8",
+        "https://youtu.be/T3UYMZstTZc",
+        "https://youtu.be/NJYkuK_oC8s",
+        "https://youtu.be/hdENh05ARW0"
+      ],
+      2: [
+        "https://youtu.be/Tbkqne1iKaY",
+        "https://youtu.be/zDu_VbHoG4k",
+        "https://youtu.be/yhrVeZiiH9k",
+        "https://youtu.be/Ca1F5ABH7Bg",
+        "https://youtu.be/l-uzlLKjXmA",
+        "https://youtu.be/Fb_lUG-HdOs",
+        "https://youtu.be/ppIPRvbvajc",
+        "https://youtu.be/LVe54KgYBNE",
+        "https://youtu.be/2aS6I4ueDX0",
+        "https://youtu.be/Us636r1ixBo",
+        "https://youtu.be/BXBENzaH4p8",
+        "https://youtu.be/YS_as8fmxGk",
+        "https://youtu.be/L0IlFuGml_s",
+        "https://youtu.be/xJy_rCrTK_Q",
+        "https://youtu.be/QjigEAAob88",
+        "https://youtu.be/lAhpjUSJ1Zs",
+        "https://youtu.be/uymEzoCZgZE",
+        "https://youtu.be/JHdNSRrp6Bs",
+        "https://youtu.be/uybGF70OSIU",
+        "https://youtu.be/FDtKS8EOAPU",
+        "https://youtu.be/pvhRF8KKTPE",
+        "https://youtu.be/qB0Y2xJiksk",
+        "https://youtu.be/K0LV8oQj24Y",
+        "https://youtu.be/92xoQdyDHLU",
+        "https://youtu.be/zJ0xI7mckV0",
+        "https://youtu.be/34TWkVRwjwg",
+        "https://youtu.be/4Lna2uHyHyc",
+        "https://youtu.be/Slb7hSJ5ZXY",
+        "https://youtu.be/HCxYucuUsQg",
+        "https://youtu.be/ZtovxKLlMB0",
+        "https://youtu.be/TzVUyHZVV20"
+      ],
+      3: [
+        "https://youtu.be/0F3ILhUUHY0",
+        "https://youtu.be/AeWI6tFqiMo",
+        "https://youtu.be/pIC1eAFMZ1M",
+        "https://youtu.be/N8CfUZPuxbQ",
+        "https://youtu.be/Hh8Y9Xpahw8",
+        "https://youtu.be/FRF1c_GgdEE",
+        "https://youtu.be/u6bCSCPczAc",
+        "https://youtu.be/wWz_QGH5iaM",
+        "https://youtu.be/k3tza5ZJnZk",
+        "https://youtu.be/oVfpgTBGgpE",
+        "https://youtu.be/UaTsr0M8Qe4",
+        "https://youtu.be/1YDLiftty8c",
+        "https://youtu.be/BBD-tCxEV2o",
+        "https://youtu.be/HrPYwRGBPjo",
+        "https://youtu.be/syNZYxWJ050",
+        "https://youtu.be/HYvAd1MytKc",
+        "https://youtu.be/Js3T6fk7bnk",
+        "https://youtu.be/B_PdYQ2Ax78",
+        "https://youtu.be/Xhax3hAmqMA",
+        "https://youtu.be/hWkQvbIBixc",
+        "https://youtu.be/tn2kgTr9v_U",
+        "https://youtu.be/P-crJcv6KgI",
+        "https://youtu.be/QxjMv9aspvw",
+        "https://youtu.be/LsdYAKsON14",
+        "https://youtu.be/d52KuJnCic8",
+        "https://youtu.be/aJXaSZNfwTw",
+        "https://youtu.be/NPaokqdbcOI",
+        "https://youtu.be/sZd_8dTRixI",
+        "https://youtu.be/iqVAOvgKvWA"
+      ]
+    };
+
+    function showPart(part) {
+      const container = document.getElementById("episodes");
+      container.innerHTML = "";
+      episodes[part].forEach((url, index) => {
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.textContent = `الحلقة ${index + 1}`;
+        container.appendChild(a);
+      });
+    }
+  </script>
+</body>
+</html>
